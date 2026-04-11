@@ -76,7 +76,7 @@ export function renderUsageLine(ctx: RenderContext): string | null {
       barWidth,
       forceLabel: true,
     });
-    return `${usageLabel} ${fiveHourPart} | ${sevenDayPart}`;
+    return `${usageLabel} ${fiveHourPart} · ${sevenDayPart}`;
   }
 
   return `${usageLabel} ${fiveHourPart}`;

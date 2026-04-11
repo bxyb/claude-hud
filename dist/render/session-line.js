@@ -172,8 +172,7 @@ export function renderSessionLine(ctx) {
                             barWidth,
                             forceLabel: true,
                         });
-                        parts.push(`${label(t('label.usage'), colors)} ${fiveHourPart}`);
-                        parts.push(sevenDayPart);
+                        parts.push(`${label(t('label.usage'), colors)} ${fiveHourPart} · ${sevenDayPart}`);
                     }
                     else {
                         parts.push(`${label(t('label.usage'), colors)} ${fiveHourPart}`);

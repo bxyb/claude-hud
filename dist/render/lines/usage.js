@@ -62,7 +62,7 @@ export function renderUsageLine(ctx) {
             barWidth,
             forceLabel: true,
         });
-        return `${usageLabel} ${fiveHourPart} | ${sevenDayPart}`;
+        return `${usageLabel} ${fiveHourPart} · ${sevenDayPart}`;
     }
     return `${usageLabel} ${fiveHourPart}`;
 }
