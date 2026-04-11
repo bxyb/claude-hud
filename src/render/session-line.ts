@@ -177,8 +177,7 @@ export function renderSessionLine(ctx: RenderContext): string {
             barWidth,
           });
 
-          const sevenDayThreshold = display?.sevenDayThreshold ?? 80;
-          if (sevenDay !== null && sevenDay >= sevenDayThreshold) {
+          if (sevenDay !== null) {
             const sevenDayPart = formatUsageWindowPart({
               label: t('label.weekly'),
               percent: sevenDay,

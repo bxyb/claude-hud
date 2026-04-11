@@ -52,7 +52,7 @@ export function renderUsageLine(ctx) {
         usageBarEnabled,
         barWidth,
     });
-    if (sevenDay !== null && sevenDay >= sevenDayThreshold) {
+    if (sevenDay !== null) {
         const sevenDayPart = formatUsageWindowPart({
             label: t("label.weekly"),
             percent: sevenDay,
