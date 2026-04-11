@@ -2,6 +2,35 @@
 
 This file provides guidance to Claude Code when working with this repository.
 
+## Fork 说明
+
+这是 [jarrodwatts/claude-hud](https://github.com/jarrodwatts/claude-hud) 的个人 fork，托管在 [bxyb/claude-hud](https://github.com/bxyb/claude-hud)。
+
+**目标**：更充分地利用显示器宽度，减少 statusline 的行数。
+
+### 已做的改动
+
+1. **始终显示本周（7d）用量**：移除了 `sevenDayThreshold >= 80%` 的门槛，只要 API 返回 `sevenDay` 数据就显示。
+2. **用量 和 本周 保持在同一行**：把 compact 模式里两者从独立 `parts` 合并为一个 part（用 ` · ` 分隔），避免被 `wrapLineToWidth` 的 ` | ` 分隔符逻辑拆到两行；expanded 模式同样改用 ` · `。
+
+### 本地开发流程
+
+```bash
+npm run build        # 编译 TypeScript → dist/
+```
+
+`~/.claude/settings.json` 里的 `statusLine.command` 已指向本地 dist：
+```
+node /Users/binxingyan/work/claude-hud/dist/index.js
+```
+改完代码重新 build 即可，无需重启 Claude Code。
+
+### 用户配置
+
+配置文件在 `~/.claude/plugins/claude-hud/config.json`：
+- `language: "zh"` — 中文标签
+- `lineLayout: "compact"` — 单行紧凑模式
+
 ## Project Overview
 
 Claude HUD is a Claude Code plugin that displays a real-time multi-line statusline. It shows context health, tool activity, agent status, and todo progress.
